@@ -20,6 +20,7 @@ public class MenuUtama extends JFrame {
         isi.add(new JLabel("Petugas: " + Sesi.getPetugas().getNama(), SwingConstants.CENTER));
         isi.add(tombol("Data Anggota", () -> new AnggotaForm().setVisible(true)));
         isi.add(tombol("Data Koleksi (Buku / Skripsi)", () -> new KoleksiForm().setVisible(true)));
+        isi.add(tombol("Transaksi Peminjaman & Pengembalian", () -> new TransaksiForm().setVisible(true)));
         isi.add(tombol("Keluar", () -> {
             Sesi.setPetugas(null);
             dispose();
