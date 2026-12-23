@@ -66,8 +66,8 @@ Seluruh draf kode (disusun dengan bantuan asisten AI) masuk sekaligus pada commi
 
 | Target | File utama | Masuk di commit |
 |---|---|---|
-| Hari 1: setup, Class Diagram, ERD, class model | `pom.xml`, `docs/`, `src/main/java/perpus/model/` | `827cf8f` |
-| Hari 2: SQL, koneksi, Dao, login, menu, Anggota | `database/siperpus.sql`, `util/Koneksi`, `dao/Dao`, `dao/PetugasDao`, `dao/AnggotaDao`, `view/LoginForm`, `view/MenuUtama`, `view/AnggotaForm` | `827cf8f` |
-| Hari 3: Koleksi, validasi, pencarian | `dao/KoleksiDao`, `view/KoleksiForm` | `827cf8f` |
-| Hari 4: transaksi, denda, commit/rollback | `dao/PeminjamanDao`, `service/PeminjamanService`, `view/TransaksiForm` | `827cf8f` |
-| Hari 5: laporan dan uji | `dao/LaporanDao`, `view/LaporanForm`, `view/PratinjauLaporan`, `UjiBlackBox` | `827cf8f` |
+| Hari 1: setup, Class Diagram, ERD, class model | `pom.xml`, `docs/`, `src/main/java/perpus/model/` | `cbf9779` |
+| Hari 2: SQL, koneksi, Dao, login, menu, Anggota | `database/siperpus.sql`, `util/Koneksi`, `dao/Dao`, `dao/PetugasDao`, `dao/AnggotaDao`, `view/LoginForm`, `view/MenuUtama`, `view/AnggotaForm` | `f93fdf1` |
+| Hari 3: Koleksi, validasi, pencarian | `dao/KoleksiDao`, `view/KoleksiForm` | `1b70a9b` |
+| Hari 4: transaksi, denda, commit/rollback | `dao/PeminjamanDao`, `service/PeminjamanService`, `view/TransaksiForm` | `4fa4aac` |
+| Hari 5: laporan dan uji | `dao/LaporanDao`, `view/LaporanForm`, `view/PratinjauLaporan`, `UjiBlackBox` | `af581da` |
