@@ -1,0 +1,12 @@
+1   | Anggota      | Simpan data valid                             | LULUS    | Tersimpan dengan id 7, muncul saat dicari 'Eka'
+2   | Anggota      | Simpan dengan nama kosong                     | LULUS    | Ditolak: Nama tidak boleh kosong.
+3   | Anggota      | Simpan NIM duplikat (202553001)               | LULUS    | Ditolak: No induk sudah terdaftar: 202553001
+4   | Koleksi      | Simpan stok negatif (B099, -5)                | LULUS    | Ditolak: Stok tidak boleh negatif.
+5   | Koleksi      | Pencarian kata kunci "java"                   | LULUS    | 1 hasil: B001 - Pemrograman Java Dasar (stok 5)
+6   | Transaksi    | Pinjam valid (Citra Lestari, B001 x2)         | LULUS    | Tersimpan PJM-20261220-001; stok B001 5 -> 3; jatuh tempo 2026-12-27
+7   | Transaksi    | Melebihi batas pinjam (Budi Santoso sudah ... | LULUS    | Ditolak: Batas pinjam terlampaui. Batas 3 koleksi, sedang dipinjam 2, diminta 2. | tabel dan stok tidak berubah
+8   | Transaksi    | Stok tidak cukup (Siti Rahmawati, B005 x1 ... | LULUS    | Ditolak: Stok tidak cukup untuk: Analisis Sentimen Aplikasi Mobile | rollback berhasil, stok B005 tetap 5
+9   | Pengembalian | Kembali terlambat 3 hari (PJM-20261205-001... | LULUS    | Denda Rp9000; stok B002 4->6, B003 2->3; status KEMBALI
+10  | Laporan      | Rekap tanggal terbalik (2026-12-31 s.d. 2026-12-01) | MANUAL   | Uji lewat GUI: menu Laporan > L2. Harapan: "Tanggal akhir tidak boleh sebelum tanggal awal."
+11  | Laporan      | L1 bukti peminjaman PJM-20261201-001          | LULUS    | 2 baris, total denda Rp8000
+12  | Laporan      | L2 rekap periode 2026-12-01 s.d. 2026-12-31   | LULUS    | 3 anggota, total denda Rp8000

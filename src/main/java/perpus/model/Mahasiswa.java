@@ -2,6 +2,9 @@ package perpus.model;
 
 public class Mahasiswa extends Anggota {
 
+    public static final int BATAS_PINJAM = 3;   // mahasiswa maksimal 3 koleksi
+    public static final int LAMA_PINJAM = 7;    // 7 hari
+
     private String nim;
     private String prodi;
 
@@ -16,10 +19,10 @@ public class Mahasiswa extends Anggota {
     }
 
     @Override
-    public int getBatasPinjam() { return 3; }  // mahasiswa maksimal 3 koleksi
+    public int getBatasPinjam() { return BATAS_PINJAM; }
 
     @Override
-    public int getLamaPinjam() { return 7; }   // 7 hari
+    public int getLamaPinjam() { return LAMA_PINJAM; }
 
     @Override
     public String getJenis() { return "MAHASISWA"; }
