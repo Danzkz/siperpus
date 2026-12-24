@@ -6,6 +6,7 @@ import java.awt.FlowLayout;
 import java.awt.print.PrinterException;
 import java.text.MessageFormat;
 import java.util.List;
+
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -15,6 +16,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
+
 import perpus.util.Pesan;
 import perpus.util.TabelUtil;
 
@@ -26,11 +28,18 @@ public class PratinjauLaporan extends JDialog {
 
     private final JTable tabel;
     private final String judul;
+    private final String kepalaCetak;
+    private final String kakiCetak;
 
     public PratinjauLaporan(Component induk, String judul, List<String> infoBaris,
                             String[] kolom, List<Object[]> baris, String ringkasan) {
         super(javax.swing.SwingUtilities.getWindowAncestor(induk), "Pratinjau - " + judul, ModalityType.APPLICATION_MODAL);
         this.judul = judul;
+        // Header PDF: judul + baris info pertama (No Peminjaman / Periode);
+        // footer PDF: ringkasan (total denda) + nomor halaman.
+        String kepala = infoBaris.isEmpty() ? judul : judul + "  |  " + infoBaris.get(0);
+        this.kepalaCetak = escapeFormat(kepala);
+        this.kakiCetak = escapeFormat(ringkasan) + "  |  Halaman {0}";
 
         DefaultTableModel model = TabelUtil.model(kolom);
         for (Object[] b : baris) {
@@ -67,10 +76,15 @@ public class PratinjauLaporan extends JDialog {
         setLocationRelativeTo(induk);
     }
 
+    /** MessageFormat memperlakukan ' dan { secara khusus, jadi di-escape lebih dulu. */
+    private static String escapeFormat(String teks) {
+        return teks.replace("'", "''").replace("{", "'{'");
+    }
+
     private void cetak() {
         try {
             tabel.print(JTable.PrintMode.FIT_WIDTH,
-                    new MessageFormat(judul), new MessageFormat("Halaman {0}"));
+                    new MessageFormat(kepalaCetak), new MessageFormat(kakiCetak));
         } catch (PrinterException e) {
             Pesan.peringatan(this, "Pencetakan gagal: " + e.getMessage());
         }
